@@ -42,3 +42,4 @@ jobs:
           files: |
             neoforge/build/libs/NeoBackup-NeoForge-${{ steps.version.outputs.version }}.jar
             paper/build/libs/NeoBackup-Paper-${{ steps.version.outputs.version }}.jar
+            fabric/build/libs/NeoBackup-Fabric-${{ steps.version.outputs.version }}.jar

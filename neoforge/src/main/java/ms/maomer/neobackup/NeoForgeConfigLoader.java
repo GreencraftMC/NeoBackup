@@ -80,8 +80,16 @@ public class NeoForgeConfigLoader implements Supplier<NeoBackupConfig> {
                 .define("skipIfNoPlayers", true);
             excludedFiles = builder
                 .comment(
-                    "List of file/folder names to exclude from backup.",
-                    "These are matched against the file name or path ending."
+                    "List of files/folders to exclude from backup.",
+                    "Supports case-sensitive Java glob patterns (*, **, ?, [abc], {foo,bar}).",
+                    "Bare names/globs (e.g. session.lock, region, *.tmp) match a file or",
+                    "folder name at any depth. Patterns with '/' (e.g. **/cache, data/advancements,",
+                    "data/advancements/**, world/region) match relative paths at path-component",
+                    "boundaries (boundary-safe path suffixes, and may include the backup root name).",
+                    "Matching directories are skipped with their whole subtree; the backup root is",
+                    "never excluded. Trailing '/' is ignored, Windows backslashes are normalized to",
+                    "'/', and invalid glob patterns are ignored with a warning.",
+                    "Examples: session.lock, region, *.tmp, **/cache, data/advancements/**, {foo,bar}"
                 )
                 .defineListAllowEmpty("excludedFiles",
                     () -> List.of("session.lock"),

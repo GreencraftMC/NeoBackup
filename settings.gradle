@@ -1,5 +1,14 @@
+pluginManagement {
+    repositories {
+        maven { url 'https://maven.fabricmc.net/' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
 rootProject.name = 'NeoBackup'
 
 include 'common'
 include 'neoforge'
 include 'paper'
+include 'fabric'
